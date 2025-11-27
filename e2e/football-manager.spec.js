@@ -1,0 +1,74 @@
+import { test, expect } from '@playwright/test'
+
+test.describe('AFL Football Manager', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+  })
+
+  test('loads the app and displays team name', async ({ page }) => {
+    await expect(page.locator('h1')).toContainText('Melbourne Demons')
+  })
+
+  test('displays squad tab by default', async ({ page }) => {
+    await expect(page.locator('.tab-btn.active')).toContainText('Squad')
+  })
+
+  test('shows player list in squad tab', async ({ page }) => {
+    const players = page.locator('.player-card, .player-row')
+    await expect(players.first()).toBeVisible()
+  })
+
+  test('can switch between tabs', async ({ page }) => {
+    // Click Match tab
+    await page.click('button:has-text("Match")')
+    await expect(page.locator('.tab-btn.active')).toContainText('Match')
+
+    // Click Standings tab
+    await page.click('button:has-text("Standings")')
+    await expect(page.locator('.tab-btn.active')).toContainText('Standings')
+
+    // Click Stats tab
+    await page.click('button:has-text("Stats")')
+    await expect(page.locator('.tab-btn.active')).toContainText('Stats')
+
+    // Click Inbox tab
+    await page.click('button:has-text("Inbox")')
+    await expect(page.locator('.tab-btn.active')).toContainText('Inbox')
+  })
+
+  test('displays standings table', async ({ page }) => {
+    await page.click('button:has-text("Standings")')
+    const standingsTable = page.locator('.standings-table')
+    await expect(standingsTable).toBeVisible()
+    // Check Melbourne Demons is in standings
+    await expect(page.locator('.standings-table')).toContainText('Melbourne Demons')
+  })
+
+  test('can start a random match', async ({ page }) => {
+    await page.click('button:has-text("Match")')
+    await page.click('button:has-text("Random Match")')
+    // Match should start and show scoreboard
+    await expect(page.locator('.scoreboard')).toBeVisible()
+  })
+
+  test('displays inbox messages', async ({ page }) => {
+    await page.click('button:has-text("Inbox")')
+    // Should have at least the welcome message
+    await expect(page.locator('.message-card, .inbox-list')).toBeVisible()
+  })
+
+  test('displays staff members', async ({ page }) => {
+    await page.click('button:has-text("Staff")')
+    await expect(page.locator('.staff-card, .staff-grid')).toBeVisible()
+  })
+
+  test('displays finances overview', async ({ page }) => {
+    await page.click('button:has-text("Finances")')
+    await expect(page.locator('.finance-card, .finance-summary')).toBeVisible()
+  })
+
+  test('displays team stats overview', async ({ page }) => {
+    await page.click('button:has-text("Stats")')
+    await expect(page.locator('.squad-overview, .stats-section')).toBeVisible()
+  })
+})
