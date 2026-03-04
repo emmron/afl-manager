@@ -1,7 +1,7 @@
 {
-  "name": "Football Manager Simulator",
-  "short_name": "FM Sim",
-  "description": "Manage your team, simulate matches, and win trophies in this football manager game",
+  "name": "AFL Manager Simulator",
+  "short_name": "AFL Manager",
+  "description": "Manage your AFL team, simulate matches, and win the premiership",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f2027",

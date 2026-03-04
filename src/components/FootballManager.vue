@@ -261,8 +261,21 @@ const acceptJob = () => {
     }
   }
 
-  // Generate squad for this club
+  // Generate squad and standings for this club
   generateSquadForClub(club)
+  generateStandings()
+
+  // Send welcome inbox message
+  inbox.value = [{
+    id: 1,
+    date: 'Week 1',
+    from: 'AFL Media',
+    subject: 'Welcome to AFL Management',
+    message: `Welcome to your new role as coach of ${club.name}! The board expects great things from you this season.`,
+    read: false,
+    type: 'news'
+  }]
+  nextInboxId.value = 2
 
   // Go to game
   gameState.value = 'IN_GAME'
@@ -563,16 +576,21 @@ const commentaryPool = {
 let matchInterval = null
 
 // League standings
-const standings = ref([
-  { team: teamName.value, played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Richmond Tigers', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Collingwood Magpies', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Carlton Blues', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Geelong Cats', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Sydney Swans', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'Brisbane Lions', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 },
-  { team: 'West Coast Eagles', played: 0, won: 0, drawn: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, percentage: 100, premiership: 0 }
-])
+const standings = ref([])
+
+const generateStandings = () => {
+  standings.value = aflClubs.value.map(club => ({
+    team: club.name,
+    played: 0,
+    won: 0,
+    drawn: 0,
+    lost: 0,
+    pointsFor: 0,
+    pointsAgainst: 0,
+    percentage: 100,
+    premiership: 0
+  }))
+}
 
 // Staff management
 const staff = ref([
@@ -594,17 +612,7 @@ const finances = ref({
 })
 
 // Media/Inbox system
-const inbox = ref([
-  {
-    id: 1,
-    date: 'Week 1',
-    from: 'AFL Media',
-    subject: 'Welcome to AFL Management',
-    message: 'Welcome to your new role as manager of Melbourne Demons! The board expects great things from you this season.',
-    read: false,
-    type: 'news'
-  }
-])
+const inbox = ref([])
 
 const nextInboxId = ref(2)
 

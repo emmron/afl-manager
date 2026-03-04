@@ -1,13 +1,9 @@
-const CACHE_NAME = 'ozcrickets-v1';
-const DOMAIN = 'ozcrickets.com';
+const CACHE_NAME = 'afl-manager-v1';
 const urlsToCache = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png',
-  '/assets/styles.css',
-  '/assets/main.js'
+  '/offline.html'
 ];
 
 self.addEventListener('install', event => {
@@ -55,17 +51,3 @@ self.addEventListener('activate', event => {
     })
   );
 });
-
-self.addEventListener('fetch', event => {
-  if (!navigator.onLine) {
-    event.respondWith(
-      caches.match(event.request)
-        .then(response => {
-          if (response) {
-            return response;
-          }
-          return caches.match('/offline.html');
-        })
-    );
-  }
-}); 

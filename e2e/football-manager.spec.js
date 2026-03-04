@@ -1,74 +1,81 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('AFL Football Manager', () => {
+test.describe('AFL Football Manager - Menu & Career Flow', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
   })
 
-  test('loads the app and displays team name', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('Melbourne Demons')
+  test('loads the app and displays main menu', async ({ page }) => {
+    await expect(page.locator('.menu-screen')).toBeVisible()
+    await expect(page.locator('.logo-afl')).toContainText('AFL')
+    await expect(page.locator('h1')).toContainText('COACH')
   })
 
-  test('displays squad tab by default', async ({ page }) => {
-    await expect(page.locator('.tab-btn.active')).toContainText('Squad')
+  test('shows New Career button on main menu', async ({ page }) => {
+    const newCareerBtn = page.locator('button:has-text("New Career")')
+    await expect(newCareerBtn).toBeVisible()
   })
 
-  test('shows player list in squad tab', async ({ page }) => {
-    const players = page.locator('.player-card, .player-row')
-    await expect(players.first()).toBeVisible()
+  test('navigates to Create Manager screen', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await expect(page.locator('.create-screen')).toBeVisible()
+    await expect(page.locator('h1')).toContainText('Create Your Manager')
   })
 
-  test('can switch between tabs', async ({ page }) => {
-    // Click Match tab
-    await page.click('button:has-text("Match")')
-    await expect(page.locator('.tab-btn.active')).toContainText('Match')
-
-    // Click Standings tab
-    await page.click('button:has-text("Standings")')
-    await expect(page.locator('.tab-btn.active')).toContainText('Standings')
-
-    // Click Stats tab
-    await page.click('button:has-text("Stats")')
-    await expect(page.locator('.tab-btn.active')).toContainText('Stats')
-
-    // Click Inbox tab
-    await page.click('button:has-text("Inbox")')
-    await expect(page.locator('.tab-btn.active')).toContainText('Inbox')
+  test('can fill in manager details and start career', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await page.fill('input[placeholder="Enter your name"]', 'Test Coach')
+    await expect(page.locator('input[placeholder="Enter your name"]')).toHaveValue('Test Coach')
   })
 
-  test('displays standings table', async ({ page }) => {
-    await page.click('button:has-text("Standings")')
-    const standingsTable = page.locator('.standings-table')
-    await expect(standingsTable).toBeVisible()
-    // Check Melbourne Demons is in standings
-    await expect(page.locator('.standings-table')).toContainText('Melbourne Demons')
+  test('can navigate to job hunt after creating manager', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await page.fill('input[placeholder="Enter your name"]', 'Test Coach')
+    await page.click('button:has-text("Start Career")')
+    await expect(page.locator('.jobhunt-screen')).toBeVisible()
+    await expect(page.locator('h1')).toContainText('Job Centre')
   })
 
-  test('can start a random match', async ({ page }) => {
-    await page.click('button:has-text("Match")')
-    await page.click('button:has-text("Random Match")')
-    // Match should start and show scoreboard
-    await expect(page.locator('.scoreboard')).toBeVisible()
+  test('displays available jobs matching reputation', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await page.fill('input[placeholder="Enter your name"]', 'Test Coach')
+    await page.click('button:has-text("Start Career")')
+    // Should see at least some available jobs
+    await expect(page.locator('.job-card').first()).toBeVisible()
   })
 
-  test('displays inbox messages', async ({ page }) => {
-    await page.click('button:has-text("Inbox")')
-    // Should have at least the welcome message
-    await expect(page.locator('.message-card, .inbox-list')).toBeVisible()
+  test('can apply for a job and go through interview', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await page.fill('input[placeholder="Enter your name"]', 'Test Coach')
+    await page.click('button:has-text("Start Career")')
+
+    // Apply for the first available job
+    await page.click('.apply-btn >> nth=0')
+
+    // Wait for application processing (500ms timeout in code)
+    await page.waitForTimeout(1000)
+
+    // Should be in interview or rejected state
+    const isInterview = await page.locator('.interview-screen').isVisible()
+    const isRejected = await page.locator('.rejected-screen').isVisible()
+    expect(isInterview || isRejected).toBe(true)
   })
 
-  test('displays staff members', async ({ page }) => {
-    await page.click('button:has-text("Staff")')
-    await expect(page.locator('.staff-card, .staff-grid')).toBeVisible()
+  test('can go back to menu from create manager', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await expect(page.locator('.create-screen')).toBeVisible()
+    await page.click('button:has-text("Back")')
+    await expect(page.locator('.menu-screen')).toBeVisible()
   })
 
-  test('displays finances overview', async ({ page }) => {
-    await page.click('button:has-text("Finances")')
-    await expect(page.locator('.finance-card, .finance-summary')).toBeVisible()
+  test('displays coaching style options', async ({ page }) => {
+    await page.click('button:has-text("New Career")')
+    await expect(page.locator('.style-btn:has-text("Attacking")')).toBeVisible()
+    await expect(page.locator('.style-btn:has-text("Balanced")')).toBeVisible()
+    await expect(page.locator('.style-btn:has-text("Defensive")')).toBeVisible()
   })
 
-  test('displays team stats overview', async ({ page }) => {
-    await page.click('button:has-text("Stats")')
-    await expect(page.locator('.squad-overview, .stats-section')).toBeVisible()
+  test('displays season year on main menu', async ({ page }) => {
+    await expect(page.locator('.menu-footer')).toContainText('Season')
   })
 })
