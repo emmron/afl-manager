@@ -4,22 +4,22 @@ import { ref, computed, watch } from 'vue'
 // ============================================
 // GAME STATE MACHINE
 // ============================================
-const gameState = ref('MENU') // MENU, CREATE_MANAGER, JOB_HUNT, IN_GAME, MATCH_DAY, END_SEASON
+const gameState = ref('IN_GAME') // MENU, CREATE_MANAGER, JOB_HUNT, IN_GAME, MATCH_DAY, END_SEASON
 
 // ============================================
 // MANAGER PROFILE (Created at game start)
 // ============================================
 const manager = ref({
-  name: '',
+  name: 'Manager',
   age: 35,
   nationality: 'Australian',
-  reputation: 20, // Start low, build up
-  coachingBadges: 1, // 1-4 levels
+  reputation: 65, // Start low, build up
+  coachingBadges: 3, // 1-4 levels
   preferredStyle: 'Balanced',
-  careerHistory: [],
-  currentClub: null,
-  contractYears: 0,
-  salary: 0,
+  careerHistory: [{ club: 'Melbourne Demons', season: 2025, role: 'Senior Coach' }],
+  currentClub: 11,
+  contractYears: 3,
+  salary: 450000,
   wins: 0,
   losses: 0,
   draws: 0,
@@ -69,17 +69,17 @@ const jobApplication = ref({
 // ============================================
 // CURRENT CLUB (set when hired)
 // ============================================
-const currentClub = ref(null)
+const currentClub = ref(aflClubs.value.find(c => c.id === 11))
 const season = ref(2025)
 
 // Board expectations (set by club)
 const boardExpectations = ref({
-  targetPosition: 8,
-  minimumPosition: 14,
-  jobSecurity: 50,
-  boardConfidence: 'Neutral',
-  pressureLevel: 'Medium',
-  keyObjectives: []
+  targetPosition: 4,
+  minimumPosition: 8,
+  jobSecurity: 60,
+  boardConfidence: 'Expectant',
+  pressureLevel: 'High',
+  keyObjectives: ['Finals appearance', 'Develop team identity', 'Maintain standards']
 })
 
 // ============================================
@@ -337,7 +337,7 @@ const tactics = ref({
 })
 
 // Tab switching
-const activeTab = ref('dashboard')
+const activeTab = ref('squad')
 const simulationSpeed = ref(500)
 
 const switchTab = (tabName) => {
@@ -1981,6 +1981,13 @@ const toggleMatchPause = () => {
   currentMatch.value.paused = !currentMatch.value.paused
 }
 
+// Start a random match immediately (skips pre-match screens)
+const startRandomMatch = () => {
+  const opponentName = availableOpponents.value[Math.floor(Math.random() * availableOpponents.value.length)]
+  initMatchDay(opponentName)
+  startMatchSimulation()
+}
+
 // OLD startMatch kept for compatibility with fixture system
 const startMatch = (opponentName) => {
   initMatchDay(opponentName)
@@ -3343,62 +3350,74 @@ const getOrdinalSuffix = (num) => {
       <nav class="tabs">
       <button
         @click="switchTab('dashboard')"
+        class="tab-btn"
         :class="{ active: activeTab === 'dashboard' }">
         Dashboard
       </button>
       <button
         @click="switchTab('squad')"
+        class="tab-btn"
         :class="{ active: activeTab === 'squad' }">
         Squad
       </button>
       <button
         @click="switchTab('match')"
+        class="tab-btn"
         :class="{ active: activeTab === 'match' }">
         Match
       </button>
       <button
         @click="switchTab('standings')"
+        class="tab-btn"
         :class="{ active: activeTab === 'standings' }">
-        League
+        Standings
       </button>
       <button
         @click="switchTab('stats')"
+        class="tab-btn"
         :class="{ active: activeTab === 'stats' }">
-        Statistics
+        Stats
       </button>
       <button
         @click="switchTab('inbox')"
+        class="tab-btn"
         :class="{ active: activeTab === 'inbox' }">
         Inbox
         <span v-if="unreadMessages > 0" class="badge">{{ unreadMessages }}</span>
       </button>
       <button
         @click="switchTab('staff')"
+        class="tab-btn"
         :class="{ active: activeTab === 'staff' }">
         Staff
       </button>
       <button
         @click="switchTab('finances')"
+        class="tab-btn"
         :class="{ active: activeTab === 'finances' }">
         Finances
       </button>
       <button
         @click="switchTab('chat')"
+        class="tab-btn"
         :class="{ active: activeTab === 'chat' }">
         Chat
       </button>
       <button
         @click="switchTab('calendar')"
+        class="tab-btn"
         :class="{ active: activeTab === 'calendar' }">
         Calendar
       </button>
       <button
         @click="switchTab('tactics')"
+        class="tab-btn"
         :class="{ active: activeTab === 'tactics' }">
         Tactics
       </button>
       <button
         @click="switchTab('board')"
+        class="tab-btn"
         :class="{ active: activeTab === 'board' }">
         Board
       </button>
@@ -3636,8 +3655,8 @@ const getOrdinalSuffix = (num) => {
             vs {{ opponent }}
           </button>
         </div>
-        <button @click="initMatchDay()" class="action-btn random-match">
-          ⚡ Random Opponent
+        <button @click="startRandomMatch()" class="action-btn random-match">
+          ⚡ Random Match
         </button>
       </div>
 
@@ -3751,7 +3770,7 @@ const getOrdinalSuffix = (num) => {
 
       <!-- PLAYING STATE - Live Match -->
       <div v-if="matchDayState === 'PLAYING'" class="live-match-screen">
-        <div class="live-scoreboard">
+        <div class="live-scoreboard scoreboard">
           <div class="team-score home" :class="{ winning: currentMatch.homeGoals * 6 + currentMatch.homeBehinds > currentMatch.awayGoals * 6 + currentMatch.awayBehinds }">
             <h2>{{ currentMatch.homeTeam }}</h2>
             <div class="score-big">
@@ -4408,7 +4427,7 @@ const getOrdinalSuffix = (num) => {
     </div>
 
     <!-- Finances Tab - Professional Dashboard -->
-    <div v-if="activeTab === 'finances'" class="tab-content finances-dashboard">
+    <div v-if="activeTab === 'finances'" class="tab-content finances-dashboard finance-summary">
       <div class="finances-header">
         <div class="header-left">
           <h2>💰 Financial Overview</h2>
