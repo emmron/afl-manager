@@ -54,12 +54,13 @@ test.describe('AFL Football Manager', () => {
   test('displays inbox messages', async ({ page }) => {
     await page.click('button:has-text("Inbox")')
     // Should have at least the welcome message
-    await expect(page.locator('.message-card, .inbox-list')).toBeVisible()
+    await expect(page.locator('.inbox-container')).toBeVisible()
+    await expect(page.locator('.message-row').first()).toBeVisible()
   })
 
   test('displays staff members', async ({ page }) => {
     await page.click('button:has-text("Staff")')
-    await expect(page.locator('.staff-card, .staff-grid')).toBeVisible()
+    await expect(page.locator('.staff-card, .staff-grid').first()).toBeVisible()
   })
 
   test('displays finances overview', async ({ page }) => {
@@ -69,6 +70,6 @@ test.describe('AFL Football Manager', () => {
 
   test('displays team stats overview', async ({ page }) => {
     await page.click('button:has-text("Stats")')
-    await expect(page.locator('.squad-overview, .stats-section')).toBeVisible()
+    await expect(page.locator('.squad-overview, .stats-section').first()).toBeVisible()
   })
 })

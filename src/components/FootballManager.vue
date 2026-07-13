@@ -72,6 +72,9 @@ const jobApplication = ref({
 const currentClub = ref(aflClubs.value.find(c => c.id === 11))
 const season = ref(2025)
 
+// Club cash balance (starts at the club's operating budget)
+const budget = ref(currentClub.value?.budget ?? 50000000)
+
 // Board expectations (set by club)
 const boardExpectations = ref({
   targetPosition: 4,
