@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 
 // ============================================
 // GAME STATE MACHINE
@@ -77,6 +77,12 @@ const budget = computed({
   get: () => currentClub.value?.budget ?? 0,
   set: (val) => { if (currentClub.value) currentClub.value.budget = val }
 })
+
+// Theme CSS variables from the current club's colours (FM-style chrome)
+const fmThemeVars = computed(() => ({
+  '--club-primary': currentClub.value?.colors?.primary || '#c9002b',
+  '--club-secondary': currentClub.value?.colors?.secondary || '#ffffff'
+}))
 
 // Board expectations (set by club)
 const boardExpectations = ref({
@@ -625,6 +631,45 @@ const calendar = ref({
 
 const fixtures = ref([])
 const fixturesGenerated = ref(false)
+
+// --- FM-style date system & day-sync engine ---
+const seasonStartDate = new Date(2025, 1, 3) // Mon 3 Feb 2025
+
+const currentDate = computed(() => {
+  const d = new Date(seasonStartDate)
+  d.setDate(d.getDate() + (calendar.value.currentDay - 1))
+  return d
+})
+
+const formattedDate = computed(() =>
+  currentDate.value.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+)
+
+const isContinuing = ref(false)
+
+const continueGame = async () => {
+  if (isContinuing.value || currentMatch.value?.active) return
+  if (!fixturesGenerated.value) generateFixtures()
+  isContinuing.value = true
+  try {
+    const seasonDays = calendar.value.totalRounds * calendar.value.daysPerRound
+    while (calendar.value.currentDay < seasonDays) {
+      const matchToday = simulateDay()
+      if (matchToday) {
+        activeTab.value = 'match'
+        break
+      }
+      await new Promise(r => setTimeout(r, 150))
+    }
+  } finally {
+    isContinuing.value = false
+  }
+}
+
+// Fixtures are core game state — generate on first load
+onMounted(() => {
+  if (!fixturesGenerated.value) generateFixtures()
+})
 
 // Training system
 const training = ref({
@@ -2643,14 +2688,8 @@ const filteredFixtures = computed(() => {
 
 // Quick navigation functions
 const jumpToNextMatch = () => {
-  if (nextMatch.value) {
-    const daysToSimulate = nextMatch.value.day - calendar.value.currentDay
-    if (daysToSimulate > 0) {
-      calendar.value.currentDay = nextMatch.value.day
-      calendar.value.currentRound = Math.ceil(calendar.value.currentDay / calendar.value.daysPerRound)
-      addMessage(`⏭️ Advanced to Day ${calendar.value.currentDay} - Match Day!`)
-    }
-  }
+  // Use the day-sync engine so skipped days are properly simulated
+  continueGame()
 }
 
 const jumpToRound = (round) => {
@@ -2837,13 +2876,19 @@ const simulateDay = () => {
   if (Math.random() < 0.1) {
     generateRandomNews()
   }
+
+  // Weekly finance rollover — anchored to the calendar (every 7th day)
+  if (calendar.value.currentDay % 7 === 0) {
+    processWeeklyFinances()
+  }
+
+  return todayMatch || null
 }
 
 const simulateWeek = () => {
   for (let i = 0; i < 7; i++) {
     simulateDay()
   }
-  processWeeklyFinances()
 
   addInboxMessage({
     from: 'Weekly Summary',
@@ -3334,100 +3379,88 @@ const getOrdinalSuffix = (num) => {
       </div>
     </div>
 
-    <!-- ========== IN-GAME (Original UI with tabs) ========== -->
-    <div v-if="gameState === 'IN_GAME'" class="game-screen ingame-screen">
-      <header class="manager-header">
-        <div class="header-left">
+    <!-- ========== IN-GAME (FM-style layout) ========== -->
+    <div v-if="gameState === 'IN_GAME'" class="game-screen ingame-screen fm-layout" :style="fmThemeVars">
+      <aside class="fm-sidebar">
+        <div class="fm-club">
           <div class="club-badge" :style="{ background: currentClub?.colors?.primary }">
             {{ currentClub?.abbrev }}
           </div>
-          <div class="header-info">
-            <h1>{{ teamName }}</h1>
-            <p class="header-subtitle">Coach: {{ manager.name }} | Season {{ season }}</p>
+          <div class="fm-club-info">
+            <span class="fm-club-name">{{ currentClub?.name }}</span>
+            <span class="fm-manager-name">{{ manager.name }}</span>
           </div>
         </div>
-        <div class="header-stats">
-          <span class="stat">Team: {{ teamOverall }}</span>
-          <span class="stat">Budget: ${{ (currentClub?.budget / 1000000 || 0).toFixed(1) }}M</span>
-          <span class="stat" :class="{ warning: boardExpectations.jobSecurity < 50 }">Security: {{ boardExpectations.jobSecurity }}%</span>
-        </div>
-      </header>
 
-      <nav class="tabs">
-      <button
-        @click="switchTab('dashboard')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'dashboard' }">
-        Dashboard
-      </button>
-      <button
-        @click="switchTab('squad')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'squad' }">
-        Squad
-      </button>
-      <button
-        @click="switchTab('match')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'match' }">
-        Match
-      </button>
-      <button
-        @click="switchTab('standings')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'standings' }">
-        Standings
-      </button>
-      <button
-        @click="switchTab('stats')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'stats' }">
-        Stats
-      </button>
-      <button
-        @click="switchTab('inbox')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'inbox' }">
-        Inbox
-        <span v-if="unreadMessages > 0" class="badge">{{ unreadMessages }}</span>
-      </button>
-      <button
-        @click="switchTab('staff')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'staff' }">
-        Staff
-      </button>
-      <button
-        @click="switchTab('finances')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'finances' }">
-        Finances
-      </button>
-      <button
-        @click="switchTab('chat')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'chat' }">
-        Chat
-      </button>
-      <button
-        @click="switchTab('calendar')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'calendar' }">
-        Calendar
-      </button>
-      <button
-        @click="switchTab('tactics')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'tactics' }">
-        Tactics
-      </button>
-      <button
-        @click="switchTab('board')"
-        class="tab-btn"
-        :class="{ active: activeTab === 'board' }">
-        Board
-      </button>
-    </nav>
+        <nav class="tabs fm-nav">
+          <button @click="switchTab('dashboard')" class="tab-btn" :class="{ active: activeTab === 'dashboard' }">
+            <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+          </button>
+          <button @click="switchTab('squad')" class="tab-btn" :class="{ active: activeTab === 'squad' }">
+            <span class="nav-icon">👥</span><span class="nav-label">Squad</span>
+          </button>
+          <button @click="switchTab('match')" class="tab-btn" :class="{ active: activeTab === 'match' }">
+            <span class="nav-icon">🏈</span><span class="nav-label">Match</span>
+          </button>
+          <button @click="switchTab('standings')" class="tab-btn" :class="{ active: activeTab === 'standings' }">
+            <span class="nav-icon">🏆</span><span class="nav-label">Standings</span>
+          </button>
+          <button @click="switchTab('stats')" class="tab-btn" :class="{ active: activeTab === 'stats' }">
+            <span class="nav-icon">📊</span><span class="nav-label">Stats</span>
+          </button>
+          <button @click="switchTab('inbox')" class="tab-btn" :class="{ active: activeTab === 'inbox' }">
+            <span class="nav-icon">📬</span><span class="nav-label">Inbox</span>
+            <span v-if="unreadMessages > 0" class="badge">{{ unreadMessages }}</span>
+          </button>
+          <button @click="switchTab('staff')" class="tab-btn" :class="{ active: activeTab === 'staff' }">
+            <span class="nav-icon">👔</span><span class="nav-label">Staff</span>
+          </button>
+          <button @click="switchTab('finances')" class="tab-btn" :class="{ active: activeTab === 'finances' }">
+            <span class="nav-icon">💰</span><span class="nav-label">Finances</span>
+          </button>
+          <button @click="switchTab('chat')" class="tab-btn" :class="{ active: activeTab === 'chat' }">
+            <span class="nav-icon">💬</span><span class="nav-label">Chat</span>
+          </button>
+          <button @click="switchTab('calendar')" class="tab-btn" :class="{ active: activeTab === 'calendar' }">
+            <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+          </button>
+          <button @click="switchTab('tactics')" class="tab-btn" :class="{ active: activeTab === 'tactics' }">
+            <span class="nav-icon">🎯</span><span class="nav-label">Tactics</span>
+          </button>
+          <button @click="switchTab('board')" class="tab-btn" :class="{ active: activeTab === 'board' }">
+            <span class="nav-icon">🏛️</span><span class="nav-label">Board</span>
+          </button>
+        </nav>
+
+        <div class="fm-sidebar-footer">
+          <span>Season {{ season }}</span>
+        </div>
+      </aside>
+
+      <div class="fm-main">
+        <header class="manager-header fm-topbar">
+          <div class="header-left">
+            <div class="header-info">
+              <h1>{{ teamName }}</h1>
+              <p class="header-subtitle">Coach: {{ manager.name }} | Season {{ season }}</p>
+            </div>
+          </div>
+          <div class="fm-date">
+            📅 {{ formattedDate }}
+            <span class="round-chip">Round {{ calendar.currentRound }}</span>
+          </div>
+          <div class="header-stats">
+            <span class="stat">Team: {{ teamOverall }}</span>
+            <span class="stat">Budget: ${{ (currentClub?.budget / 1000000 || 0).toFixed(1) }}M</span>
+            <span class="stat" :class="{ warning: boardExpectations.jobSecurity < 50 }">Security: {{ boardExpectations.jobSecurity }}%</span>
+            <button class="fm-continue" @click="continueGame" :disabled="isContinuing || currentMatch.active">
+              {{ isContinuing ? 'Syncing…' : 'Continue ▶' }}
+            </button>
+          </div>
+        </header>
+        <div v-if="isContinuing" class="fm-syncbar"></div>
+
+        <main class="fm-content">
 
     <!-- Dashboard Tab -->
     <div v-if="activeTab === 'dashboard'" class="tab-content">
@@ -5462,6 +5495,8 @@ const getOrdinalSuffix = (num) => {
         </div>
       </div>
     </div>
+        </main>
+      </div>
     </div><!-- end ingame-screen -->
   </div>
 </template>
@@ -13218,5 +13253,239 @@ h3.negative {
   .earner-pos {
     display: none;
   }
+}
+
+/* ============================================
+   FM-STYLE THEME (sidebar layout + topbar)
+   ============================================ */
+.football-manager {
+  color: #e8eaf2;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.fm-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  background: #0f1424;
+}
+
+/* --- Sidebar --- */
+.fm-sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #171c30 0%, #121728 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.fm-club {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.fm-club .club-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.fm-club-info { display: flex; flex-direction: column; min-width: 0; }
+.fm-club-name { font-weight: 700; font-size: 0.95rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-manager-name { font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
+
+.tabs.fm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem 0.6rem;
+  overflow-y: auto;
+  flex: 1;
+  background: none;
+  border: none;
+  margin: 0;
+}
+
+.tabs.fm-nav .tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.tabs.fm-nav .tab-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+
+.tabs.fm-nav .tab-btn.active {
+  background: linear-gradient(90deg, var(--club-primary, #c9002b) 0%, rgba(0, 0, 0, 0) 140%);
+  border-left-color: var(--club-secondary, #fff);
+  color: #fff;
+}
+
+.tabs.fm-nav .tab-btn .nav-icon { width: 1.2rem; text-align: center; font-size: 1rem; }
+
+.tabs.fm-nav .tab-btn .badge {
+  margin-left: auto;
+  background: var(--club-primary, #c9002b);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  font-weight: 700;
+}
+
+.fm-sidebar-footer {
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* --- Main column --- */
+.fm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.manager-header.fm-topbar,
+.ingame-screen .manager-header.fm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: #171c30;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.manager-header.fm-topbar h1 { font-size: 1.35rem; color: #fff; margin: 0; }
+.manager-header.fm-topbar .header-subtitle { color: rgba(255, 255, 255, 0.55); font-size: 0.8rem; margin: 0.15rem 0 0; }
+
+.fm-topbar .header-stats { display: flex; align-items: center; gap: 0.5rem; }
+.fm-topbar .header-stats .stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+.fm-topbar .header-stats .stat.warning {
+  background: rgba(220, 53, 69, 0.2);
+  border-color: rgba(220, 53, 69, 0.4);
+  color: #ff8f9e;
+}
+
+/* --- Topbar date block --- */
+.fm-date {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.fm-date .round-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- Continue button --- */
+.fm-continue {
+  background: var(--club-primary, #c9002b);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.fm-continue:hover:not(:disabled) { filter: brightness(1.15); }
+.fm-continue:active:not(:disabled) { transform: translateY(1px); }
+.fm-continue:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* --- Syncing progress bar --- */
+.fm-syncbar {
+  position: sticky;
+  top: 0;
+  z-index: 49;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.fm-syncbar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 35%;
+  background: var(--club-primary, #c9002b);
+  animation: fm-sync-slide 1s ease-in-out infinite;
+}
+
+@keyframes fm-sync-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+.fm-content { flex: 1; padding: 1.25rem 1.5rem 2rem; }
+
+.fm-content .tab-content { max-width: 1200px; margin: 0 auto; }
+.fm-content h2 { color: #fff; }
+
+/* --- Responsive: sidebar becomes top bar --- */
+@media (max-width: 900px) {
+  .fm-layout { flex-direction: column; }
+  .fm-sidebar { width: 100%; height: auto; position: static; }
+  .fm-club { padding: 0.7rem 0.85rem; }
+  .fm-sidebar-footer { display: none; }
+  .tabs.fm-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0.5rem; }
+  .tabs.fm-nav .tab-btn { width: auto; border-left: none; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
+  .tabs.fm-nav .tab-btn.active { border-bottom-color: var(--club-secondary, #fff); background: var(--club-primary, #c9002b); }
+  .tabs.fm-nav .tab-btn .badge { margin-left: 0.35rem; }
+  .fm-date { display: none; }
+  .manager-header.fm-topbar { flex-wrap: wrap; padding: 0.75rem 1rem; }
+  .fm-content { padding: 1rem 0.75rem 1.5rem; }
 }
 </style>

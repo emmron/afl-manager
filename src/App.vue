@@ -21,7 +21,7 @@ import FootballManager from './components/FootballManager.vue'
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  background: #0b0f1d;
 }
 
 .main-content {

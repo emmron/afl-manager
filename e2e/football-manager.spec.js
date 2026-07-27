@@ -74,4 +74,24 @@ test.describe('AFL Football Manager', () => {
     await expect(page.locator('.stats-section')).toBeVisible()
     await expect(page.locator('.squad-overview')).toBeVisible()
   })
+
+  test('topbar shows date, round and continue button', async ({ page }) => {
+    await expect(page.locator('.fm-date')).toContainText('2025')
+    await expect(page.locator('.fm-date')).toContainText('Round 1')
+    await expect(page.locator('.fm-continue')).toBeVisible()
+  })
+
+  test('continue simulates days and stops on match day', async ({ page }) => {
+    await page.click('.fm-continue')
+    // From day 1 the engine should stop at the first fixture day (day 7 = Sun 9 Feb 2025)
+    await expect(page.locator('.tab-btn.active')).toContainText('Match', { timeout: 15000 })
+    await expect(page.locator('.fm-date')).toContainText('9 Feb 2025')
+  })
+
+  test('match day generates inbox message', async ({ page }) => {
+    await page.click('.fm-continue')
+    await expect(page.locator('.tab-btn.active')).toContainText('Match', { timeout: 15000 })
+    await page.click('button:has-text("Inbox")')
+    await expect(page.locator('.inbox-list-new')).toContainText('Match Day')
+  })
 })
