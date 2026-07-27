@@ -416,6 +416,12 @@ const squad = ref([
 // Match day state machine
 const matchDayState = ref('IDLE') // IDLE, PRE_MATCH, TEAM_SELECTION, PLAYING, QUARTER_BREAK, POST_MATCH, PRESS_CONFERENCE
 
+// Always jump to the top when the match-day screen changes, so the new
+// state (team selection, captain's address, live match) isn't missed
+watch(matchDayState, () => {
+  window.scrollTo({ top: 0, behavior: 'auto' })
+})
+
 // Selected team for match (22 on field + 4 interchange)
 const selectedTeam = ref({
   onField: [], // 18 on field
@@ -4013,7 +4019,7 @@ const getOrdinalSuffix = (num) => {
       <div v-if="matchDayState === 'TEAM_SELECTION'" class="captains-address-screen">
         <div class="match-header">
           <h2>🎤 Captain's Address</h2>
-          <p>Choose your pre-match message to the team</p>
+          <p>Choose your pre-match message to the team — the match starts straight after</p>
         </div>
 
         <div class="selected-team-preview">
@@ -12436,6 +12442,7 @@ h3.negative {
   font-size: 1.1rem;
   font-style: italic;
   margin-bottom: 0.5rem;
+  color: #f0f2f8;
 }
 
 .address-effect {
@@ -13721,7 +13728,7 @@ h3.negative {
 
 .fm-content { flex: 1; padding: 1.25rem 1.5rem 2rem; }
 
-.fm-content .tab-content { max-width: 1200px; margin: 0 auto; }
+.fm-content .tab-content { max-width: 1200px; margin: 0 auto; background: transparent; }
 .fm-content h2 { color: #fff; }
 
 /* --- Responsive: sidebar becomes top bar --- */
