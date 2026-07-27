@@ -9,6 +9,7 @@ manage the squad, set tactics, simulate matches, handle staff and finances, and 
 - Manager creation and career mode — start your journey with the Melbourne Demons
 - Squad management with player stats and selection
 - Match simulation with live scoreboard and tactical adjustments
+- 3D match viewer (Three.js) — watch the game live on an oval with players, ball and goal animations driven by the sim
 - FM-style day-sync engine — Continue button in the top bar simulates the calendar day by day (injuries, training, morale, weekly finances, news) and stops on match days
 - Season standings, team stats, calendar and inbox
 - Staff hiring, club finances and board expectations

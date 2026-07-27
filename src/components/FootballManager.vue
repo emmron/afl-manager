@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
+import MatchViewer3D from './MatchViewer3D.vue'
 
 // ============================================
 // GAME STATE MACHINE
@@ -83,6 +84,13 @@ const fmThemeVars = computed(() => ({
   '--club-primary': currentClub.value?.colors?.primary || '#c9002b',
   '--club-secondary': currentClub.value?.colors?.secondary || '#ffffff'
 }))
+
+// Opponent club colour for the 3D match view
+const opponentMatchColor = computed(() => {
+  return currentMatch.value.opponentClub?.colors?.primary
+    || aflClubs.value.find(c => c.name === currentMatch.value.opponent)?.colors?.primary
+    || '#1e3a8a'
+})
 
 // Board expectations (set by club)
 const boardExpectations = ref({
@@ -4081,6 +4089,9 @@ const getOrdinalSuffix = (num) => {
             </div>
           </div>
         </div>
+
+        <!-- 3D Match View -->
+        <MatchViewer3D :match="currentMatch" :home-color="currentClub?.colors?.primary || '#cc2031'" :away-color="opponentMatchColor" />
 
         <!-- Quarter Scores -->
         <div class="quarter-scores">
