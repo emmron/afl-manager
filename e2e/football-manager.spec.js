@@ -94,4 +94,22 @@ test.describe('AFL Football Manager', () => {
     await page.click('button:has-text("Inbox")')
     await expect(page.locator('.inbox-list-new')).toContainText('Match Day')
   })
+
+  test('match day team selection flow starts the match', async ({ page }) => {
+    // Continue to the first match day - lands on the pre-match selection screen
+    await page.click('.fm-continue')
+    await expect(page.locator('.tab-btn.active')).toContainText('Match', { timeout: 15000 })
+
+    // Auto-select the best team, then confirm it
+    await page.click('button:has-text("Auto Select Best Team")')
+    const confirmButton = page.locator('button:has-text("Confirm Team")')
+    await expect(confirmButton).toBeEnabled()
+    await confirmButton.click()
+
+    // Captain's address - pick the first pre-match message to start the match
+    await page.locator('.address-option').first().click()
+
+    // The live scoreboard should appear once the match begins
+    await expect(page.locator('.scoreboard')).toBeVisible({ timeout: 10000 })
+  })
 })

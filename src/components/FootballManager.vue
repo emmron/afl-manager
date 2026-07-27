@@ -384,7 +384,29 @@ const squad = ref([
   { id: 13, name: 'Jake Lever', position: 'CHB', overall: 85, age: 28, value: 38000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 86, form: 7.1, formHistory: [7.1], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 93, attributes: { pace: 82, marking: 88, kicking: 83, endurance: 86 } },
   { id: 14, name: 'Nick Daicos', position: 'HBF', overall: 88, age: 21, value: 55000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 91, form: 7.6, formHistory: [7.6], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 97, attributes: { pace: 90, marking: 86, kicking: 92, endurance: 89 } },
   { id: 15, name: 'Bailey Smith', position: 'HBF', overall: 83, age: 23, value: 42000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 80, form: 6.8, formHistory: [6.8], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 94, attributes: { pace: 88, marking: 81, kicking: 82, endurance: 90 } },
-  { id: 16, name: 'Sam Taylor', position: 'FB', overall: 82, age: 25, value: 35000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 78, form: 6.7, formHistory: [6.7], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 92, attributes: { pace: 80, marking: 86, kicking: 79, endurance: 84 } }
+  { id: 16, name: 'Sam Taylor', position: 'FB', overall: 82, age: 25, value: 35000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 78, form: 6.7, formHistory: [6.7], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 92, attributes: { pace: 80, marking: 86, kicking: 79, endurance: 84 } },
+
+  // Full Forwards
+  { id: 17, name: 'Jacob van Rooyen', position: 'FF', overall: 77, age: 22, value: 18000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 76, form: 6.6, formHistory: [6.6], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 94, attributes: { pace: 80, marking: 84, kicking: 78, endurance: 80 } },
+  { id: 18, name: 'Tom McDonald', position: 'CHF', overall: 75, age: 32, value: 14000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 74, form: 6.5, formHistory: [6.5], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 88, attributes: { pace: 72, marking: 85, kicking: 78, endurance: 82 } },
+
+  // Half Forwards
+  { id: 19, name: 'Kysaiah Pickett', position: 'HFF', overall: 84, age: 24, value: 40000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 84, form: 7.1, formHistory: [7.1], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 95, attributes: { pace: 92, marking: 80, kicking: 83, endurance: 85 } },
+  { id: 20, name: 'Bayley Fritsch', position: 'HFF', overall: 82, age: 28, value: 32000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 81, form: 6.9, formHistory: [6.9], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 93, attributes: { pace: 82, marking: 84, kicking: 86, endurance: 82 } },
+
+  // Midfield / Ruck
+  { id: 21, name: 'Christian Petracca', position: 'C', overall: 89, age: 29, value: 62000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 90, form: 7.6, formHistory: [7.6], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 96, attributes: { pace: 86, marking: 87, kicking: 89, endurance: 90 } },
+  { id: 22, name: 'Jack Viney', position: 'RV', overall: 82, age: 31, value: 30000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 85, form: 6.9, formHistory: [6.9], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 91, attributes: { pace: 80, marking: 82, kicking: 80, endurance: 88 } },
+  { id: 23, name: 'Ed Langdon', position: 'W', overall: 80, age: 29, value: 24000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 79, form: 6.8, formHistory: [6.8], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 95, attributes: { pace: 88, marking: 76, kicking: 79, endurance: 93 } },
+  { id: 24, name: 'Alex Neal-Bullen', position: 'RR', overall: 78, age: 29, value: 20000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 77, form: 6.7, formHistory: [6.7], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 92, attributes: { pace: 81, marking: 78, kicking: 80, endurance: 86 } },
+  { id: 25, name: 'Tom Sparrow', position: 'C', overall: 74, age: 25, value: 12000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 73, form: 6.4, formHistory: [6.4], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 93, attributes: { pace: 80, marking: 76, kicking: 77, endurance: 85 } },
+
+  // Defenders
+  { id: 26, name: 'Christian Salem', position: 'HBF', overall: 80, age: 30, value: 25000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 80, form: 6.8, formHistory: [6.8], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 90, attributes: { pace: 84, marking: 81, kicking: 86, endurance: 83 } },
+  { id: 27, name: 'Trent Rivers', position: 'HBF', overall: 79, age: 27, value: 22000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 78, form: 6.7, formHistory: [6.7], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 92, attributes: { pace: 84, marking: 80, kicking: 82, endurance: 84 } },
+  { id: 28, name: 'Harrison Petty', position: 'CHB', overall: 74, age: 25, value: 12500000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 73, form: 6.4, formHistory: [6.4], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 91, attributes: { pace: 76, marking: 83, kicking: 74, endurance: 81 } },
+  { id: 29, name: 'Judd McVee', position: 'FB', overall: 76, age: 24, value: 16000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 75, form: 6.5, formHistory: [6.5], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 93, attributes: { pace: 83, marking: 78, kicking: 76, endurance: 82 } },
+  { id: 30, name: 'Daniel Turner', position: 'CHB', overall: 73, age: 23, value: 10000000, goals: 0, behinds: 0, matches: 0, injured: false, injuryDaysRemaining: 0, morale: 72, form: 6.3, formHistory: [6.3], yellowCards: 0, redCards: 0, suspended: false, suspensionDaysRemaining: 0, fitness: 90, attributes: { pace: 74, marking: 82, kicking: 72, endurance: 80 } }
 ])
 
 // ============================================
@@ -1206,10 +1228,11 @@ const autoSelectTeam = () => {
   // Sort by overall rating
   available.sort((a, b) => b.overall - a.overall)
 
-  // Select 18 on field + 4 interchange
+  // Fill on field first (up to 18), then interchange (up to 4),
+  // then emergencies with whatever remains - works for any squad size
   selectedTeam.value.onField = available.slice(0, 18)
   selectedTeam.value.interchange = available.slice(18, 22)
-  selectedTeam.value.emergencies = available.slice(22, 26)
+  selectedTeam.value.emergencies = available.slice(22)
 }
 
 // Toggle player selection
@@ -1772,6 +1795,7 @@ const updateGeneralStats = (matchState) => {
 // Resume from quarter break
 const resumeFromQuarterBreak = () => {
   currentMatch.value.quarter++
+  currentMatch.value.minute++ // advance past the boundary so the break doesn't re-trigger
   currentMatch.value.paused = false
   matchDayState.value = 'PLAYING'
 
@@ -2861,10 +2885,8 @@ const simulateDay = () => {
     applyTraining()
   }
 
-  // Random events (5% chance per day)
-  if (Math.random() < 0.05) {
-    generateRandomEvent()
-  }
+  // Day events — FM-style engine rolls its own chances each day (~35% one, ~8% a second)
+  generateRandomEvent()
 
   // Update current round
   calendar.value.currentRound = Math.ceil(calendar.value.currentDay / calendar.value.daysPerRound)
@@ -2988,82 +3010,297 @@ const applyTraining = () => {
   }
 }
 
-const generateRandomEvent = () => {
-  const events = [
-    () => {
-      // Random player form boost
-      const player = squad.value[Math.floor(Math.random() * squad.value.length)]
+// ============================================
+// FM-STYLE DAY EVENT SYSTEM
+// ============================================
+// Each event: { id, weight, condition(ctx), run(ctx) }
+// condition(ctx) gates eligibility for the day; run(ctx) posts an inbox mail
+// AND applies at least one real state effect (stat/morale/budget/board).
+const dayEventDefs = [
+  {
+    id: 'training-injury',
+    weight: 2,
+    condition: (ctx) => ctx.squad.value.some(p => !p.injured && !p.suspended),
+    run: (ctx) => {
+      const healthyPlayers = ctx.squad.value.filter(p => !p.injured && !p.suspended)
+      const player = healthyPlayers[Math.floor(Math.random() * healthyPlayers.length)]
+      const injuryDays = Math.floor(Math.random() * 14) + 7 // 7-21 days
+      player.injured = true
+      player.injuryDaysRemaining = injuryDays
+      player.morale = Math.max(40, player.morale - 10)
+
+      const injuryTypes = ['hamstring', 'knee', 'ankle', 'shoulder', 'back', 'calf']
+      const injuryType = injuryTypes[Math.floor(Math.random() * injuryTypes.length)]
+
+      ctx.addInboxMessage({
+        from: 'Medical Team',
+        subject: `Injury Update: ${player.name}`,
+        message: `Unfortunately, ${player.name} has sustained a ${injuryType} injury in training. Expected return: ${injuryDays} days.`,
+        type: 'news'
+      })
+    }
+  },
+  {
+    id: 'injury-crisis',
+    weight: 3,
+    condition: (ctx) => ctx.squad.value.filter(p => p.injured).length >= 3,
+    run: (ctx) => {
+      const injuredPlayers = ctx.squad.value.filter(p => p.injured)
+      const healthyPlayers = ctx.squad.value.filter(p => !p.injured && !p.suspended)
+      // Frustration in the treatment room, extra load on the fit players
+      injuredPlayers.forEach(p => { p.morale = Math.max(30, p.morale - 3) })
+      healthyPlayers.forEach(p => { p.fitness = Math.max(70, p.fitness - 2) })
+
+      const names = injuredPlayers.map(p => p.name).join(', ')
+      ctx.addInboxMessage({
+        from: 'Medical Team',
+        subject: '⚠️ Injury List Concern',
+        message: `Coach, we're worried about the growing injury list (${injuredPlayers.length} players: ${names}). The fit players are carrying extra load — consider managing training intensity carefully.`,
+        type: 'news'
+      })
+    }
+  },
+  {
+    id: 'form-boost',
+    weight: 4,
+    condition: (ctx) => ctx.squad.value.length > 0,
+    run: (ctx) => {
+      const player = ctx.squad.value[Math.floor(Math.random() * ctx.squad.value.length)]
       player.form = Math.min(10, player.form + 0.3)
       player.morale = Math.min(100, player.morale + 5)
-      addInboxMessage({
+      ctx.addInboxMessage({
         from: 'Performance Analysis',
         subject: `${player.name} Showing Great Form`,
         message: `${player.name} has been impressive in training this week! Form: ${player.form.toFixed(1)}/10`,
         type: 'news'
       })
-    },
-    () => {
-      // Training injury (10% chance)
-      if (Math.random() < 0.1) {
-        const healthyPlayers = squad.value.filter(p => !p.injured && !p.suspended)
-        if (healthyPlayers.length > 0) {
-          const player = healthyPlayers[Math.floor(Math.random() * healthyPlayers.length)]
-          const injuryDays = Math.floor(Math.random() * 14) + 7 // 7-21 days
-          player.injured = true
-          player.injuryDaysRemaining = injuryDays
-          player.morale = Math.max(40, player.morale - 10)
-
-          const injuryTypes = ['hamstring', 'knee', 'ankle', 'shoulder', 'back', 'calf']
-          const injuryType = injuryTypes[Math.floor(Math.random() * injuryTypes.length)]
-
-          addInboxMessage({
-            from: 'Medical Team',
-            subject: `Injury Update: ${player.name}`,
-            message: `Unfortunately, ${player.name} has sustained a ${injuryType} injury in training. Expected return: ${injuryDays} days.`,
-            type: 'news'
-          })
-        }
-      }
-    },
-    () => {
-      // Morale event - player unhappy
-      const player = squad.value[Math.floor(Math.random() * squad.value.length)]
+    }
+  },
+  {
+    id: 'morale-drop',
+    weight: 3,
+    condition: (ctx) => ctx.squad.value.length > 0,
+    run: (ctx) => {
+      const player = ctx.squad.value[Math.floor(Math.random() * ctx.squad.value.length)]
       player.morale = Math.max(30, player.morale - 10)
-      addInboxMessage({
+      ctx.addInboxMessage({
         from: player.name,
         subject: 'Squad Concerns',
-        message: `Coach, I'm feeling a bit frustrated lately. My morale has dropped to ${player.morale}/100.`,
+        message: `Coach, I'm feeling a bit frustrated lately. My morale has dropped to ${player.morale}/100. Maybe we could have a private chat about it sometime?`,
         type: 'news'
       })
+    }
+  },
+  {
+    id: 'board-confidence',
+    weight: 2,
+    condition: (ctx) => {
+      const ourTeam = ctx.standings.value.find(t => t.team === ctx.teamName.value)
+      return !!ourTeam && ourTeam.played >= 3
     },
-    () => {
-      // Budget bonus
-      const bonus = Math.floor(Math.random() * 500000) + 100000
-      budget.value += bonus
-      addInboxMessage({
-        from: 'Commercial Department',
-        subject: 'Unexpected Revenue',
-        message: `Great news! A new sponsorship deal has brought in $${bonus.toLocaleString()} for the club.`,
-        type: 'finance'
-      })
-    },
-    () => {
-      // Player milestone
-      const player = squad.value[Math.floor(Math.random() * squad.value.length)]
-      if (player.matches > 0) {
-        player.morale = Math.min(100, player.morale + 8)
-        addInboxMessage({
-          from: 'Club Historian',
-          subject: `${player.name} Milestone`,
-          message: `${player.name} has reached ${player.matches} appearances for the club! They're delighted with this achievement.`,
+    run: (ctx) => {
+      const recent = ctx.teamForm.value.slice(-3)
+      const wins = recent.filter(r => r === 'W').length
+      const losses = recent.filter(r => r === 'L').length
+      const board = ctx.boardExpectations.value
+
+      if (wins >= 2) {
+        board.jobSecurity = Math.min(100, board.jobSecurity + 5)
+        board.boardConfidence = 'Happy'
+        ctx.addInboxMessage({
+          from: 'Board of Directors',
+          subject: 'Board Impressed with Recent Form',
+          message: `The board has taken note of the team's strong recent results (${wins} wins from the last ${recent.length} matches). Confidence in your leadership is growing. Job security: ${board.jobSecurity}/100`,
+          type: 'news'
+        })
+      } else if (losses >= 2) {
+        board.jobSecurity = Math.max(0, board.jobSecurity - 5)
+        board.boardConfidence = 'Concerned'
+        ctx.addInboxMessage({
+          from: 'Board of Directors',
+          subject: 'Board Concerned with Recent Form',
+          message: `The board is concerned by the team's recent results (${losses} losses from the last ${recent.length} matches). We expect a response in the coming rounds. Job security: ${board.jobSecurity}/100`,
+          type: 'news'
+        })
+      } else {
+        board.jobSecurity = Math.min(100, board.jobSecurity + 1)
+        ctx.addInboxMessage({
+          from: 'Board of Directors',
+          subject: 'Board Monitoring Progress',
+          message: `Results have been mixed lately. The board remains watchful but supportive. Job security: ${board.jobSecurity}/100`,
           type: 'news'
         })
       }
     }
-  ]
+  },
+  {
+    id: 'sponsor-bonus',
+    weight: 1,
+    condition: () => true,
+    run: (ctx) => {
+      const bonus = Math.floor(Math.random() * 200001) + 50000 // $50k-$250k
+      ctx.budget.value += bonus
+      ctx.finances.value.totalIncome += bonus
+      ctx.addInboxMessage({
+        from: 'Commercial Department',
+        subject: 'Sponsor Bonus Payment',
+        message: `Great news! One of our sponsors has paid a performance bonus of $${bonus.toLocaleString()} to the club.`,
+        type: 'finance'
+      })
+    }
+  },
+  {
+    id: 'fan-sentiment',
+    weight: 2,
+    condition: (ctx) => {
+      const ourTeam = ctx.standings.value.find(t => t.team === ctx.teamName.value)
+      return !!ourTeam && ourTeam.played >= 1
+    },
+    run: (ctx) => {
+      const position = ctx.sortedStandings.value.findIndex(t => t.team === ctx.teamName.value) + 1
 
-  const event = events[Math.floor(Math.random() * events.length)]
-  event()
+      if (position <= 4) {
+        ctx.squad.value.forEach(p => { p.morale = Math.min(100, p.morale + 2) })
+        ctx.addInboxMessage({
+          from: 'Fan Relations',
+          subject: 'Fans Buzzing',
+          message: `The supporters are loving it! Sitting ${position}${getOrdinalSuffix(position)} on the ladder has the fanbase dreaming of finals. The boys can feel the energy at training.`,
+          type: 'news'
+        })
+      } else if (position >= 7) {
+        ctx.squad.value.forEach(p => { p.morale = Math.max(30, p.morale - 2) })
+        ctx.addInboxMessage({
+          from: 'Fan Relations',
+          subject: 'Fan Frustration Growing',
+          message: `The fans are getting restless with the club sitting ${position}${getOrdinalSuffix(position)} on the ladder. The playing group has taken the criticism to heart.`,
+          type: 'news'
+        })
+      } else {
+        const player = ctx.squad.value[Math.floor(Math.random() * ctx.squad.value.length)]
+        player.morale = Math.min(100, player.morale + 1)
+        ctx.addInboxMessage({
+          from: 'Fan Relations',
+          subject: 'Fans Want More',
+          message: `The fanbase is neither thrilled nor furious with the club sitting ${position}${getOrdinalSuffix(position)}. ${player.name} copped a friendly rev-up from supporters this week and responded well.`,
+          type: 'news'
+        })
+      }
+    }
+  },
+  {
+    id: 'milestone',
+    weight: 2,
+    condition: (ctx) => ctx.squad.value.some(p => p.matches === 5 || p.matches === 10),
+    run: (ctx) => {
+      const milestonePlayers = ctx.squad.value.filter(p => p.matches === 5 || p.matches === 10)
+      const player = milestonePlayers[Math.floor(Math.random() * milestonePlayers.length)]
+      player.morale = Math.min(100, player.morale + 8)
+      player.form = Math.min(10, player.form + 0.2)
+      ctx.addInboxMessage({
+        from: 'Club Historian',
+        subject: `${player.name} Reaches ${player.matches} Games`,
+        message: `Congratulations to ${player.name} on reaching ${player.matches} senior appearances for the club! A terrific milestone — they're absolutely delighted.`,
+        type: 'news'
+      })
+    }
+  },
+  {
+    id: 'selection-headache',
+    weight: 2,
+    condition: (ctx) => ctx.squad.value.filter(p => !p.injured && !p.suspended && p.form >= 7).length >= 2,
+    run: (ctx) => {
+      const inForm = ctx.squad.value.filter(p => !p.injured && !p.suspended && p.form >= 7)
+      const first = inForm[Math.floor(Math.random() * inForm.length)]
+      const others = inForm.filter(p => p.id !== first.id)
+      const second = others[Math.floor(Math.random() * others.length)]
+      first.morale = Math.min(100, first.morale + 3)
+      second.morale = Math.max(30, second.morale - 2)
+      ctx.addInboxMessage({
+        from: 'Assistant Coach',
+        subject: 'Selection Dilemma',
+        message: `Coach, both ${first.name} (form ${first.form.toFixed(1)}/10) and ${second.name} (form ${second.form.toFixed(1)}/10) are banging the door down for the same spot. ${first.name} is full of confidence, while ${second.name} is getting anxious about missing out. A good headache to have!`,
+        type: 'news'
+      })
+    }
+  },
+  {
+    id: 'weather-note',
+    weight: 3,
+    condition: () => true,
+    run: (ctx) => {
+      const conditions = [
+        {
+          note: `Heavy rain overnight has turned the track into a bit of a bog. The heavy going took a little out of the boys at training today.`,
+          apply: () => ctx.squad.value.forEach(p => { if (!p.injured) p.fitness = Math.max(70, p.fitness - 1) })
+        },
+        {
+          note: `Scorching heat at training today. The boys were drained a little by the conditions, but everyone got through the session.`,
+          apply: () => ctx.squad.value.forEach(p => { if (!p.injured) p.fitness = Math.max(70, p.fitness - 1) })
+        },
+        {
+          note: `Perfect conditions out on the track today — the surface looks an absolute picture. The playing group loved being out there.`,
+          apply: () => {
+            if (ctx.squad.value.length > 0) {
+              const player = ctx.squad.value[Math.floor(Math.random() * ctx.squad.value.length)]
+              player.morale = Math.min(100, player.morale + 1)
+            }
+          }
+        }
+      ]
+      const picked = conditions[Math.floor(Math.random() * conditions.length)]
+      picked.apply()
+      ctx.addInboxMessage({
+        from: 'Ground Staff',
+        subject: 'Ground Conditions Update',
+        message: picked.note,
+        type: 'news'
+      })
+    }
+  }
+]
+
+// Day event engine entry point — called once per simulated day from simulateDay()
+const generateRandomEvent = () => {
+  const ctx = {
+    squad,
+    calendar,
+    standings,
+    teamName,
+    finances,
+    budget,
+    boardExpectations,
+    teamForm,
+    sortedStandings,
+    addInboxMessage
+  }
+
+  // Only events whose condition passes are eligible today
+  const eligible = dayEventDefs.filter(def => def.condition(ctx))
+  if (eligible.length === 0) return
+
+  // ~35% chance of one event per day
+  if (Math.random() >= 0.35) return
+
+  const pickWeighted = (defs) => {
+    const totalWeight = defs.reduce((sum, def) => sum + def.weight, 0)
+    let roll = Math.random() * totalWeight
+    for (const def of defs) {
+      roll -= def.weight
+      if (roll <= 0) return def
+    }
+    return defs[defs.length - 1]
+  }
+
+  const first = pickWeighted(eligible)
+  first.run(ctx)
+
+  // ~8% chance of a second, different event on the same day
+  if (Math.random() < 0.08) {
+    const others = eligible.filter(def => def.id !== first.id)
+    if (others.length > 0) {
+      pickWeighted(others).run(ctx)
+    }
+  }
 }
 
 // Football Manager-style functions
@@ -3723,7 +3960,7 @@ const getOrdinalSuffix = (num) => {
             <span :class="{ complete: selectedTeam.interchange.length === 4 }">
               Interchange: {{ selectedTeam.interchange.length }}/4
             </span>
-            <span>Emergencies: {{ selectedTeam.emergencies.length }}/4</span>
+            <span>Emergencies: {{ selectedTeam.emergencies.length }}</span>
           </div>
 
           <div class="player-selection-grid">
@@ -3752,6 +3989,10 @@ const getOrdinalSuffix = (num) => {
                 <span v-else-if="getPlayerSelectionStatus(player) === 'emergency'">EMG</span>
               </div>
             </div>
+          </div>
+
+          <div v-if="availablePlayers.length < 18" class="selection-warning">
+            ⚠️ Only {{ availablePlayers.length }} players are fit for selection (injuries/suspensions). You need at least 18 to field a team — Confirm Team stays disabled until more players recover.
           </div>
 
           <div class="selection-actions">
@@ -12118,6 +12359,15 @@ h3.negative {
   justify-content: flex-end;
   gap: 1rem;
   margin-top: 1.5rem;
+}
+
+.selection-warning {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 193, 7, 0.12);
+  border: 1px solid rgba(255, 193, 7, 0.5);
+  color: #ffc107;
 }
 
 /* Captain's Address Screen */
