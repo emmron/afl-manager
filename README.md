@@ -1,14 +1,24 @@
-# cricketapp
+# AFL Manager
 
-This template should help get you started developing with Vue 3 in Vite.
+A single-player Australian Rules football management simulator built with Vue 3 + Vite.
+Create your manager, take charge of an AFL club and guide them through the season —
+manage the squad, set tactics, simulate matches, handle staff and finances, and keep the board happy.
 
-## Recommended IDE Setup
+## Features
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Manager creation and career mode — start your journey with the Melbourne Demons
+- Squad management with player stats and selection
+- Match simulation with live scoreboard and tactical adjustments
+- Season standings, team stats, calendar and inbox
+- Staff hiring, club finances and board expectations
+- Job centre for career moves between clubs
+- PWA support with offline page
 
-## Customize configuration
+## Tech Stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- [Vue 3](https://vuejs.org/) (`<script setup>`) + [Vite](https://vite.dev/)
+- [Playwright](https://playwright.dev/) end-to-end tests
+- Vercel deployment config included
 
 ## Project Setup
 
@@ -16,14 +26,28 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Development (hot-reload, port 3000)
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+### Production build
 
 ```sh
 npm run build
+```
+
+### End-to-end tests
+
+First time only, install the Playwright browser:
+
+```sh
+npx playwright install chromium
+```
+
+Then run the suite (auto-starts the dev server on port 3000):
+
+```sh
+npm test
 ```

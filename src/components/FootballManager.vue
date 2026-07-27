@@ -72,6 +72,12 @@ const jobApplication = ref({
 const currentClub = ref(aflClubs.value.find(c => c.id === 11))
 const season = ref(2025)
 
+// Budget proxy bound to the current club's budget (follows club changes)
+const budget = computed({
+  get: () => currentClub.value?.budget ?? 0,
+  set: (val) => { if (currentClub.value) currentClub.value.budget = val }
+})
+
 // Board expectations (set by club)
 const boardExpectations = ref({
   targetPosition: 4,

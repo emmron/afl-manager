@@ -53,22 +53,25 @@ test.describe('AFL Football Manager', () => {
 
   test('displays inbox messages', async ({ page }) => {
     await page.click('button:has-text("Inbox")')
+    await expect(page.locator('.inbox-list-new')).toBeVisible()
     // Should have at least the welcome message
-    await expect(page.locator('.message-card, .inbox-list')).toBeVisible()
+    await expect(page.locator('.message-row').first()).toBeVisible()
   })
 
   test('displays staff members', async ({ page }) => {
     await page.click('button:has-text("Staff")')
-    await expect(page.locator('.staff-card, .staff-grid')).toBeVisible()
+    await expect(page.locator('.staff-grid')).toBeVisible()
+    await expect(page.locator('.staff-card').first()).toBeVisible()
   })
 
   test('displays finances overview', async ({ page }) => {
     await page.click('button:has-text("Finances")')
-    await expect(page.locator('.finance-card, .finance-summary')).toBeVisible()
+    await expect(page.locator('.finance-summary')).toBeVisible()
   })
 
   test('displays team stats overview', async ({ page }) => {
     await page.click('button:has-text("Stats")')
-    await expect(page.locator('.squad-overview, .stats-section')).toBeVisible()
+    await expect(page.locator('.stats-section')).toBeVisible()
+    await expect(page.locator('.squad-overview')).toBeVisible()
   })
 })
